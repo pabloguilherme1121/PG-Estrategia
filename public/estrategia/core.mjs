@@ -129,3 +129,11 @@ export function validateSession(s){
     return JSON.stringify(s).length<24000;
   } catch { return false; }
 }
+// Texto a gravar para retomar a missão; null quando não há partida em andamento.
+export function serializeSession(s){return s?.status==='playing'&&s.history?.length>0&&validateSession(s)?JSON.stringify(s):null;}
+// Só devolve a partida se for da missão pedida, estiver em andamento e passar na validação.
+export function restoreSession(raw,id){
+  if(typeof raw!=='string')return null;
+  let s;try{s=JSON.parse(raw);}catch{return null;}
+  return s?.id===id&&s.status==='playing'&&s.history?.length>0&&validateSession(s)?s:null;
+}
