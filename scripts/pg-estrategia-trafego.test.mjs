@@ -54,3 +54,15 @@ test('cidade e resgate podem ser vencidos nos 3 níveis e 4 sementes',()=>{
   if(mode==='resgate')assert.equal(state.urgentServed,2);
  }
 });
+
+test("Trafego: desfazer não retoma uma partida pausada",()=>{
+ const initial=createTraffic({seed:0});
+ const played=runTrafficTurn(initial,'NS');
+ assert.equal(played.history.length,1);
+ const paused=toggleTrafficPause(played);
+ assert.equal(paused.paused,true);
+ assert.equal(undoTrafficTurn(paused),paused);
+ const undone=undoTrafficTurn(toggleTrafficPause(paused));
+ assert.equal(undone.turn,0);
+ assert.equal(undone.paused,false);
+});

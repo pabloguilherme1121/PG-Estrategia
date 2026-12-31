@@ -76,7 +76,7 @@ export function toggleBridgePause(state){
  return {...state,paused:!state.paused,notice:state.paused?"Operação retomada.":"Operação pausada."};
 }
 export function undoBridge(state){
- if(!state?.history?.length)return state;
+ if(!state?.history?.length||state.paused)return state;
  return {...snapshot(state.history.at(-1)),history:state.history.slice(0,-1),
   notice:"Última alteração desfeita."};
 }

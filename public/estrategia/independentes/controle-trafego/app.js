@@ -43,7 +43,7 @@ function render(){
  $('pause').disabled=state.phase!=='playing';
  $('pause').textContent=state.paused?'Retomar operação':'Pausar operação';
  $('pause').setAttribute('aria-pressed',String(state.paused));
- $('undo').disabled=!state.history.length;
+ $('undo').disabled=!state.history.length||state.paused;
  $('record').textContent=records[key()]?'Maior resultado nesta configuração: '+records[key()]+' veículos.':'Sem recordes nesta configuração.';
  if(topic)$('bot-answer').textContent=botAnswer();
 }

@@ -84,3 +84,15 @@ test('as duas operações são vencíveis nas três dificuldades e cinco patrulh
   assert.equal(state.phase,'won',mode+'/'+difficulty+'/'+seed);
  }
 });
+
+test("Drones: desfazer não retoma uma partida pausada",()=>{
+ const initial=createDroneGame({seed:0});
+ const played=executeDroneProgram(queueDroneOrder(initial,'wait'));
+ assert.equal(played.history.length,1);
+ const paused=toggleDronePause(played);
+ assert.equal(paused.paused,true);
+ assert.equal(undoDroneCycle(paused),paused);
+ const undone=undoDroneCycle(toggleDronePause(paused));
+ assert.equal(undone.cycles,0);
+ assert.equal(undone.paused,false);
+});

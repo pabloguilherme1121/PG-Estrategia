@@ -71,3 +71,15 @@ test("Pontes: alternar ligações até o limite encerra a partida e undo recuper
  const undone=undoBridge(s);
  assert.equal(undone.phase,"playing");
 });
+
+test("Pontes: desfazer não retoma uma partida pausada",()=>{
+ const initial=createBridges({seed:0});
+ const played=toggleBridge(initial,initial.edges[0].id);
+ assert.equal(played.history.length,1);
+ const paused=toggleBridgePause(played);
+ assert.equal(paused.paused,true);
+ assert.equal(undoBridge(paused),paused);
+ const undone=undoBridge(toggleBridgePause(paused));
+ assert.equal(undone.moves,0);
+ assert.equal(undone.paused,false);
+});

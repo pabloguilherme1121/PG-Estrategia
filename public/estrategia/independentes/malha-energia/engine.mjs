@@ -73,7 +73,7 @@ export function toggleGridPause(state){
     message:state.paused?"Partida retomada.":"Partida pausada."};
 }
 export function undoGrid(state){
-  if(!state?.history?.length)return state;
+  if(!state?.history?.length||state.paused)return state;
   return {...snapshot(state.history.at(-1)),history:state.history.slice(0,-1),
     message:"Último comando desfeito."};
 }

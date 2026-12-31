@@ -42,6 +42,18 @@ test("Malha: pausa, desfazer, limite de comandos e estado terminal",()=>{
   assert.equal(toggleGridPause(state),state);
 });
 
+test("Malha: desfazer não retoma uma partida pausada",()=>{
+  const initial=createGrid({seed:7});
+  const played=pressCell(initial,0);
+  const paused=toggleGridPause(played);
+  assert.equal(paused.paused,true);
+  assert.equal(undoGrid(paused),paused,"Desfazer durante pausa deve manter o estado intacto.");
+  const resumed=toggleGridPause(paused);
+  const undone=undoGrid(resumed);
+  assert.equal(undone.moves,0);
+  assert.equal(undone.paused,false);
+});
+
 test("Malha: toda partida gerada tem rota de vitória em dois modos, três níveis e 24 sementes",()=>{
   for(const mode of ["restaurar","desligar"])for(const difficulty of Object.keys(ENERGY_DIFFICULTIES))for(let seed=0;seed<24;seed++){
     let state=createGrid({mode,difficulty,seed});

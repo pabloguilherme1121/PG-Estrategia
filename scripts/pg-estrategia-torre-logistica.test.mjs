@@ -62,3 +62,15 @@ test("Torre: limite de manobras encerra partida sem efeito em comandos posterior
  assert.equal(moveDisc(state,0,1),state);
  assert.equal(undoTower(state).phase,"playing");
 });
+
+test("Torre: desfazer não retoma uma partida pausada",()=>{
+ const initial=createTower({seed:0});
+ const played=[[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]].map(([a,b])=>moveDisc(initial,a,b)).find(s=>s.history.length);
+ assert.equal(played.history.length,1);
+ const paused=toggleTowerPause(played);
+ assert.equal(paused.paused,true);
+ assert.equal(undoTower(paused),paused);
+ const undone=undoTower(toggleTowerPause(paused));
+ assert.equal(undone.moves,0);
+ assert.equal(undone.paused,false);
+});
