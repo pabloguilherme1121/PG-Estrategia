@@ -1,6 +1,6 @@
 /* The strategy microsite owns only its subpath. Network-first keeps new deploys
  * fresh and falls back to the most recently cached working version offline. */
-const CACHE = "pg-estrategia-shell-v4";
+const CACHE = "pg-estrategia-shell-v5";
 const FILES = [
   "./", "./index.html", "./style.css", "./app.js", "./catalog.mjs",
   "./core.mjs", "./icon.svg", "./manifest.webmanifest",
