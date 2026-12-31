@@ -46,7 +46,7 @@ export function runTrafficTurn(state,axis){
   history:[...state.history,snapshot(state)].slice(-12)};
 }
 export function undoTrafficTurn(state){
- if(!state?.history?.length)return state;
+ if(!state?.history?.length||state.paused)return state;
  return {...structuredClone(state.history.at(-1)),history:state.history.slice(0,-1),
   notice:'Último turno desfeito. Ajuste a abertura dos semáforos.'};
 }

@@ -77,7 +77,7 @@ function render(){
  $("pause").disabled=state.phase!=="playing";
  $("pause").textContent=state.paused?"Retomar":"Pausar";
  $("pause").setAttribute("aria-pressed",String(state.paused));
- $("undo").disabled=!state.history.length;
+ $("undo").disabled=!state.history.length||state.paused;
  $("hint").disabled=state.phase!=="playing"||state.paused;
  if(topic)$("bot-answer").textContent=showBot();
  draw();

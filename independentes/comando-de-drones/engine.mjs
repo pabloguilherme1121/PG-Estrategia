@@ -68,6 +68,6 @@ export function executeDroneProgram(state){
  return {...state,position,energy,integrity,tick,cycles,collected:[...collected],phase,queue:[],history,notice};
 }
 export function undoDroneCycle(state){
- if(!state.history.length)return state;
+ if(!state.history.length||state.paused)return state;
  return {...structuredClone(state.history.at(-1)),history:state.history.slice(0,-1),notice:'Último ciclo desfeito.'};
 }
