@@ -27,7 +27,7 @@ function render(){
  const ready=state.phase==='playing'&&!state.paused;
  $('execute').disabled=!ready||!state.queue.length;
  $('undo-order').disabled=!ready||!state.queue.length;
- $('undo-cycle').disabled=!state.history.length;
+ $('undo-cycle').disabled=!state.history.length||state.paused;
  $('pause').disabled=state.phase!=='playing';
  $('pause').setAttribute('aria-pressed',String(state.paused));
  $('pause').textContent=state.paused?'Retomar partida':'Pausar partida';
